@@ -163,8 +163,8 @@ scope and non-negotiable behavior.
 
 The current Windows evaluation of a Playwright/Edge candidate is documented in
 [browser compatibility](docs/browser-compatibility.md). It verifies source
-build and isolated Headless registration; runtime page actions remain pending a
-non-production credential in the isolated DSH profile.
+build, isolated Headless registration, and a real headless Edge lifecycle:
+status, rendered-page opening and reading, screenshot creation, and closure.
 
 ## Feedback
 

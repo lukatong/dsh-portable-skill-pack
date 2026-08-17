@@ -26,13 +26,15 @@ Tested on Windows with Node `24.19.0`, pnpm `9.15.9`, and DSH
 | Source build | Passed | `pnpm install --frozen-lockfile` and `pnpm run build` succeeded. |
 | Plugin manifest | Passed | `package.json` declares `dsh.bundle.patch` and dependencies compatible with DSH `0.1.0-rc.6`. |
 | Isolated Headless registration | Passed | `dsh --profile headless --dump-config` listed `@anweat/dsh-browser` with a `browser` entry. |
-| Browser runtime calls | Not completed | The isolated DSH profile had no `DEEPSEEK_API_KEY`, so DSH rejected the Headless task before the Agent could call `browser_status`. |
-| Rendered page, screenshot, and cleanup | Not completed | Requires a separately configured non-production DeepSeek credential in the isolated profile. |
+| Isolated runtime call | Blocked | The isolated DSH profile had no `DEEPSEEK_API_KEY`, so DSH rejected the Headless task before the Agent could call `browser_status`. |
+| Configured Headless runtime | Passed | A temporary install in the configured default Headless profile reported `channel: msedge (headless)` from `browser_status`. |
+| Rendered page and read | Passed | `browser_open` and `browser_read` on `https://example.com` returned title `Example Domain` and rendered text containing `Example Domain`. |
+| Screenshot and cleanup | Passed | `browser_screenshot` returned a path that existed on disk; `browser_close` succeeded. |
 
 The host had 64-bit Microsoft Edge available at the usual Windows location.
-The plugin supports `channel: msedge`, which avoids downloading Playwright
-Chromium. Its shipped patch defaults to `channel: chromium`; override the
-plugin config deliberately when choosing Edge.
+The verified runtime used `channel: msedge` with `headless: true`, avoiding a
+Playwright Chromium download. Its shipped patch defaults to `channel:
+chromium`; override the plugin config deliberately when choosing Edge.
 
 ## Installation Notes
 
@@ -56,16 +58,10 @@ Microsoft Edge channel only after verifying the plugin configuration for the
 target profile. Do not point `storageStatePath` at a personal or production
 browser session when validating the plugin.
 
-## Completion Plan
+## Remaining Scope
 
-Before adding a plugin-specific adapter Skill, run these checks with a dedicated
-non-production credential and an isolated DSH Home:
-
-1. Configure `channel: msedge`, `headless: true`, and a temporary snapshot
-   directory.
-2. Run `browser_status` and verify the selected channel.
-3. Open `https://example.com`, verify its title and rendered text with
-   `browser_read`, then verify the screenshot path from `browser_screenshot`.
-4. Use a public non-sensitive form page to verify click and type behavior.
-5. Run `browser_close`, then confirm the next open uses a fresh page.
-6. Record DSH, plugin, Node, pnpm, Edge, and Windows versions with the result.
+The basic browser lifecycle is verified. Before adding a plugin-specific
+adapter Skill, validate click and type behavior against a public non-sensitive
+form, then confirm a fresh page is created after a close/open cycle. Continue
+to use a temporary snapshot directory and never validate with personal or
+production browser login state.
