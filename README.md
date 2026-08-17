@@ -150,6 +150,29 @@ then asks DSH Headless to load it. It does not modify user or project skills.
 See [`evals/README.md`](evals/README.md) for the fixtures that protect routing
 scope and non-negotiable behavior.
 
+## Compatibility
+
+| Component | Verified | Notes |
+| --- | --- | --- |
+| DSH CLI | `0.1.0-rc.6` | Headless Skill loading verified for all included Skills. |
+| Node.js | `20+` | Required by the scripts; verification executed with Node `24.19.0`. |
+| Windows | Verified | Project and user install, lifecycle commands, and Headless smoke tests. |
+| Linux and macOS | Static support | CI verifies validation, evaluations, and installer lifecycle tests on Linux; live DSH runs still need platform confirmation. |
+| DSH Web profile | Discovery compatible | Skill loading uses DSH discovery roots; no Web-profile interaction test yet. |
+| Browser automation | Optional prerequisite | `dsh-webapp-testing` needs an enabled Playwright, CDP, or equivalent browser capability for rendered UI verification. |
+
+The current Windows evaluation of a Playwright/Edge candidate is documented in
+[browser compatibility](docs/browser-compatibility.md). It verifies source
+build and isolated Headless registration; runtime page actions remain pending a
+non-production credential in the isolated DSH profile.
+
+## Feedback
+
+Use the issue templates to propose a new Skill, request a public Skill
+adaptation, report Skill behavior, or report installer lifecycle problems.
+Include the DSH and Node versions, operating system, minimal prompt or command,
+and non-sensitive evidence.
+
 ## Design Rules
 
 - Treat external Skill text as source material, not as a trusted executable

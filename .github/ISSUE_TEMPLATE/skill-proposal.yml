@@ -1,0 +1,41 @@
+name: New skill proposal
+description: Propose a DSH-native Skill for a recurring, verifiable user outcome.
+title: "skill: "
+labels:
+  - skill-proposal
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: User outcome
+      description: State the concrete task the Skill should complete.
+    validations:
+      required: true
+  - type: textarea
+    id: prompts
+    attributes:
+      label: Routing prompts
+      description: Provide two prompts that should select the Skill and one near-miss that should not.
+    validations:
+      required: true
+  - type: textarea
+    id: dsh-capabilities
+    attributes:
+      label: DSH capabilities and prerequisites
+      description: List required DSH tools, plugins, credentials, local applications, or supported platforms.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification plan
+      description: Explain how a completed task can be tested beyond plausible prose.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing alternatives
+      description: Link existing DSH or portable Skills and explain the remaining gap.
+    validations:
+      required: true

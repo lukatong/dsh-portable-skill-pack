@@ -1,0 +1,34 @@
+name: Public skill adaptation request
+description: Request a DSH-native adaptation of a publicly available Agent Skill.
+title: "adapt: "
+labels:
+  - skill-adaptation
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source URL and revision
+      description: Link the source file or repository and provide a tag, commit, or date.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Source license
+      description: State the license and link the license file.
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Requested workflow
+      description: Describe the user outcome and the parts worth adapting for DSH.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Required capabilities
+      description: List known external tools, credentials, browser automation, or DSH plugins assumed by the source.
+    validations:
+      required: true
