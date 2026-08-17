@@ -1,0 +1,44 @@
+{
+  "dsh-skill-adapter": {
+    "shouldMatch": [
+      "Adapt this public Codex SKILL.md into a DSH-native skill and identify unavailable tools.",
+      "Review this Claude skill's license and convert its workflow into an installable DeepSeek Harness SKILL.md."
+    ],
+    "shouldNotMatch": [
+      "Review the current pull request for correctness and missing tests."
+    ],
+    "requiredPhrases": [
+      "Do not port a skill verbatim when its license, provenance, or permitted reuse is unclear.",
+      "Never claim a replacement tool ran when it did not.",
+      "Require confirmation before deleting data,"
+    ]
+  },
+  "dsh-webapp-testing": {
+    "shouldMatch": [
+      "Run the local web app and verify the checkout error appears in the rendered browser, including console and network evidence.",
+      "Test this React form in a real browser and add the narrowest end-to-end regression test for the validation flow."
+    ],
+    "shouldNotMatch": [
+      "Refactor this React component to reduce duplicated state."
+    ],
+    "requiredPhrases": [
+      "Do not pretend shell output, HTTP status codes, or source inspection prove rendered browser behavior.",
+      "Do not declare success until the intended interaction has been observed in the browser",
+      "Never request or expose production secrets."
+    ]
+  },
+  "dsh-office-artifacts": {
+    "shouldMatch": [
+      "Create a new XLSX budget report from these CSV files, preserve formulas, and reopen it to verify the workbook.",
+      "Repair this DOCX template without overwriting the original, then render representative pages to check layout."
+    ],
+    "shouldNotMatch": [
+      "Summarize this Markdown document in five bullet points."
+    ],
+    "requiredPhrases": [
+      "Never overwrite an original unless the user explicitly requests it.",
+      "Preserve formulas as formulas; do not replace them with displayed values",
+      "A visual black rectangle is not a verified redaction."
+    ]
+  }
+}

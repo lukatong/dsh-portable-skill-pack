@@ -32,12 +32,57 @@ Each skill uses standard `name` and `description` frontmatter. No DSH plugin
 is required, but web-app testing needs a browser automation capability such as
 a Playwright or Chrome DevTools plugin when browser interaction is required.
 
+## Usage Examples
+
+### Adapt A Public Skill
+
+```text
+Adapt this public Claude Code SKILL.md for DSH. Preserve its security review
+workflow, identify tools that DSH does not provide, and return an installable
+SKILL.md with trigger examples.
+```
+
+`dsh-skill-adapter` checks source provenance and licensing, maps tool
+assumptions to active DSH capabilities, and makes missing capabilities or
+destructive operations explicit.
+
+### Verify A Local Web App
+
+```text
+Start this project's local web app and verify that an invalid login shows the
+correct error in the rendered browser UI. Include console, network, and server
+evidence, then add the narrowest existing regression test.
+```
+
+`dsh-webapp-testing` requires browser evidence for browser claims. When browser
+automation is unavailable, it reports the unverified UI portion rather than
+turning source inspection into a false pass.
+
+### Deliver An Office Artifact
+
+```text
+Create a new XLSX report from these CSV files. Preserve formulas, use numeric
+cells for amounts and dates, freeze the header row, and reopen the saved file
+to verify formulas, sheet names, filters, and output path. Do not modify the
+source data.
+```
+
+`dsh-office-artifacts` routes XLSX, DOCX, PPTX, and PDF work through
+format-aware tools and requires reopening or rendering where format integrity
+or layout matters.
+
 ## Verify
 
 Requires Node.js 20 or later. Run the static validation everywhere:
 
 ```sh
 npm run validate
+```
+
+Run the deterministic routing and behavior fixture checks:
+
+```sh
+npm run evals
 ```
 
 Run the DSH load smoke tests when `dsh` is available on `PATH`:
@@ -48,6 +93,8 @@ npm run smoke
 
 The smoke test copies each source skill to a temporary `.agents/skills` root,
 then asks DSH Headless to load it. It does not modify user or project skills.
+See [`evals/README.md`](evals/README.md) for the fixtures that protect routing
+scope and non-negotiable behavior.
 
 ## Design Rules
 

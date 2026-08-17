@@ -5,8 +5,9 @@
   "description": "Curated, DSH-native portable agent workflows.",
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",
+    "evals": "node scripts/validate-evals.mjs",
     "smoke": "node scripts/smoke-test.mjs",
-    "test": "npm run validate && npm run smoke"
+    "test": "npm run validate && npm run evals && npm run smoke"
   },
   "engines": {
     "node": ">=20"
