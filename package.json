@@ -1,0 +1,15 @@
+{
+  "name": "dsh-portable-skill-pack",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Curated, DSH-native portable agent workflows.",
+  "scripts": {
+    "validate": "node scripts/validate-skills.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "test": "npm run validate && npm run smoke"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
