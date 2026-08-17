@@ -14,8 +14,36 @@ tool-neutral execution, and artifact verification over agent-specific prompts.
 
 ## Install
 
-Install the individual skill directories into a DSH discovery root. For a
-repository-local install:
+Install selected skills using the included zero-dependency installer. The
+default target is the current project's `.agents/skills` root:
+
+```sh
+npm run install -- --skill dsh-webapp-testing
+```
+
+Install every packaged skill into a specific project:
+
+```sh
+npm run install -- --project ../my-project --all
+```
+
+Install a skill for every local DSH project. This writes to `$DSH_HOME/skills`,
+or `~/.dsh/skills` when `DSH_HOME` is not set:
+
+```sh
+npm run install -- --user --skill dsh-office-artifacts
+```
+
+The installer refuses to overwrite an existing selected skill. Review the
+target first with `--dry-run`; use `--force` only when replacement is intended:
+
+```sh
+npm run install -- --project ../my-project --skill dsh-webapp-testing --dry-run
+npm run install -- --project ../my-project --skill dsh-webapp-testing --force
+```
+
+Manual installation remains available. Copy individual skill directories into
+a DSH discovery root, for example:
 
 ```text
 <repository>/.agents/skills/

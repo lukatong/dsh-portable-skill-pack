@@ -6,8 +6,10 @@
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",
     "evals": "node scripts/validate-evals.mjs",
+    "install": "node scripts/install.mjs",
+    "test:install": "node scripts/test-install.mjs",
     "smoke": "node scripts/smoke-test.mjs",
-    "test": "npm run validate && npm run evals && npm run smoke"
+    "test": "npm run validate && npm run evals && npm run test:install && npm run smoke"
   },
   "engines": {
     "node": ">=20"
