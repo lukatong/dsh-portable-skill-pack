@@ -7,6 +7,9 @@
     "validate": "node scripts/validate-skills.mjs",
     "evals": "node scripts/validate-evals.mjs",
     "install": "node scripts/install.mjs",
+    "status": "node scripts/install.mjs status",
+    "uninstall": "node scripts/install.mjs uninstall",
+    "update": "node scripts/install.mjs update",
     "test:install": "node scripts/test-install.mjs",
     "smoke": "node scripts/smoke-test.mjs",
     "test": "npm run validate && npm run evals && npm run test:install && npm run smoke"

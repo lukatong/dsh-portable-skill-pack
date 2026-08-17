@@ -42,6 +42,32 @@ npm run install -- --project ../my-project --skill dsh-webapp-testing --dry-run
 npm run install -- --project ../my-project --skill dsh-webapp-testing --force
 ```
 
+## Manage Installed Skills
+
+Every installer-managed target has a `.dsh-portable-skill-pack.json` manifest
+that records the Pack version and a content hash for each installed Skill. It
+lets lifecycle commands distinguish managed content from later local edits.
+
+Check the project-level state:
+
+```sh
+npm run status -- --project ../my-project
+```
+
+`status` reports `up-to-date`, `update-available`, `modified`, or `missing`.
+An update or uninstall refuses to replace or delete a `modified` Skill by
+default. Use `--force` only after reviewing the local changes:
+
+```sh
+npm run update -- --project ../my-project --all
+npm run uninstall -- --project ../my-project --skill dsh-office-artifacts
+npm run update -- --project ../my-project --skill dsh-webapp-testing --force
+```
+
+`uninstall` only removes Skills recorded in that target's manifest. It never
+deletes unknown directories or a manually installed Skill that has no Pack
+record.
+
 Manual installation remains available. Copy individual skill directories into
 a DSH discovery root, for example:
 
@@ -142,4 +168,4 @@ This pack does not vendor source Skill text.
 
 ## License
 
-MIT. See the repository root [LICENSE](../LICENSE).
+MIT. See [LICENSE](LICENSE).
